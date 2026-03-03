@@ -1,0 +1,245 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ─── Font Faces ─────────────────────────────────────────────────────────── */
+
+@font-face {
+  font-family: "Bricolage Grotesque";
+  src: url("/assets/fonts/BricolageGrotesque.woff2") format("woff2");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Figtree";
+  src: url("/assets/fonts/Figtree.woff2") format("woff2");
+  font-weight: 300 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* ─── Design Tokens ───────────────────────────────────────────────────────── */
+
+@layer base {
+  :root {
+    --radius: 1rem;
+
+    /* DislexiaEdu Light Theme — Warm Teal + Golden Amber */
+    --background: 0.97 0.008 95;
+    --foreground: 0.18 0.03 255;
+
+    --card: 0.99 0 0;
+    --card-foreground: 0.18 0.03 255;
+
+    --popover: 0.99 0 0;
+    --popover-foreground: 0.18 0.03 255;
+
+    /* Primary: Deep Teal */
+    --primary: 0.38 0.1 200;
+    --primary-foreground: 0.98 0 0;
+
+    /* Secondary: Warm Amber */
+    --secondary: 0.94 0.06 85;
+    --secondary-foreground: 0.18 0.03 255;
+
+    --muted: 0.93 0.01 200;
+    --muted-foreground: 0.5 0.02 255;
+
+    /* Accent: Coral/Gold */
+    --accent: 0.85 0.14 70;
+    --accent-foreground: 0.15 0.03 50;
+
+    --destructive: 0.577 0.245 27.325;
+    --destructive-foreground: 0.985 0 0;
+
+    --border: 0.88 0.015 200;
+    --input: 0.9 0.015 200;
+    --ring: 0.38 0.1 200;
+
+    /* Charts */
+    --chart-1: 0.38 0.1 200;
+    --chart-2: 0.75 0.15 70;
+    --chart-3: 0.6 0.18 150;
+    --chart-4: 0.65 0.2 30;
+    --chart-5: 0.5 0.15 280;
+
+    /* Sidebar */
+    --sidebar: 0.18 0.04 220;
+    --sidebar-foreground: 0.95 0 0;
+    --sidebar-primary: 0.75 0.15 70;
+    --sidebar-primary-foreground: 0.15 0.03 50;
+    --sidebar-accent: 0.28 0.06 220;
+    --sidebar-accent-foreground: 0.95 0 0;
+    --sidebar-border: 0.28 0.06 220;
+    --sidebar-ring: 0.75 0.15 70;
+
+    /* DislexiaEdu custom */
+    --success: 0.55 0.16 155;
+    --success-foreground: 0.98 0 0;
+    --warning: 0.78 0.17 65;
+    --warning-foreground: 0.15 0 0;
+    --info: 0.5 0.15 240;
+    --info-foreground: 0.98 0 0;
+
+    --teal: 0.38 0.1 200;
+    --teal-light: 0.82 0.08 195;
+    --amber: 0.75 0.15 70;
+    --amber-light: 0.92 0.1 80;
+    --coral: 0.65 0.2 30;
+  }
+
+  .dark {
+    --background: 0.13 0.03 235;
+    --foreground: 0.95 0.01 90;
+
+    --card: 0.18 0.04 230;
+    --card-foreground: 0.95 0.01 90;
+
+    --popover: 0.22 0.04 230;
+    --popover-foreground: 0.95 0.01 90;
+
+    --primary: 0.72 0.14 185;
+    --primary-foreground: 0.1 0.02 230;
+
+    --secondary: 0.26 0.05 230;
+    --secondary-foreground: 0.95 0.01 90;
+
+    --muted: 0.24 0.04 230;
+    --muted-foreground: 0.65 0.02 240;
+
+    --accent: 0.78 0.16 70;
+    --accent-foreground: 0.12 0.03 50;
+
+    --destructive: 0.704 0.191 22.216;
+    --destructive-foreground: 0.985 0 0;
+
+    --border: 0.28 0.05 230;
+    --input: 0.28 0.05 230;
+    --ring: 0.72 0.14 185;
+
+    --chart-1: 0.72 0.14 185;
+    --chart-2: 0.78 0.16 70;
+    --chart-3: 0.68 0.18 150;
+    --chart-4: 0.72 0.2 30;
+    --chart-5: 0.6 0.18 280;
+
+    --sidebar: 0.1 0.03 235;
+    --sidebar-foreground: 0.95 0.01 90;
+    --sidebar-primary: 0.78 0.16 70;
+    --sidebar-primary-foreground: 0.12 0.03 50;
+    --sidebar-accent: 0.2 0.04 235;
+    --sidebar-accent-foreground: 0.95 0.01 90;
+    --sidebar-border: 0.2 0.04 235;
+    --sidebar-ring: 0.78 0.16 70;
+
+    --success: 0.6 0.18 155;
+    --success-foreground: 0.98 0 0;
+    --warning: 0.78 0.17 65;
+    --warning-foreground: 0.12 0 0;
+    --info: 0.55 0.18 240;
+    --info-foreground: 0.98 0 0;
+
+    --teal: 0.72 0.14 185;
+    --teal-light: 0.3 0.06 200;
+    --amber: 0.78 0.16 70;
+    --amber-light: 0.28 0.08 75;
+    --coral: 0.72 0.2 30;
+  }
+
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    font-family: "Figtree", sans-serif;
+    font-size: 1.05rem;
+    line-height: 1.7;
+    letter-spacing: 0.01em;
+    font-optical-sizing: auto;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  /* Dyslexia-friendly typography overrides */
+  h1, h2, h3, h4, h5, h6 {
+    font-family: "Bricolage Grotesque", sans-serif;
+    line-height: 1.25;
+    letter-spacing: -0.01em;
+    font-weight: 700;
+  }
+
+  p {
+    line-height: 1.8;
+    letter-spacing: 0.015em;
+    word-spacing: 0.05em;
+  }
+
+  /* Never use italic for body text (dyslexia guideline) */
+  em {
+    font-style: normal;
+    font-weight: 600;
+  }
+
+  /* Focus ring for accessibility */
+  :focus-visible {
+    @apply outline-none ring-2 ring-ring ring-offset-2 ring-offset-background;
+  }
+}
+
+/* ─── Utility Classes ─────────────────────────────────────────────────────── */
+
+@layer utilities {
+  .font-display {
+    font-family: "Bricolage Grotesque", sans-serif;
+  }
+
+  .font-body {
+    font-family: "Figtree", sans-serif;
+  }
+
+  .text-gradient-teal {
+    background: linear-gradient(135deg, oklch(0.38 0.1 200), oklch(0.55 0.16 155));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .text-gradient-amber {
+    background: linear-gradient(135deg, oklch(0.75 0.15 70), oklch(0.65 0.2 30));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .bg-gradient-hero {
+    background: linear-gradient(
+      135deg,
+      oklch(0.97 0.03 200) 0%,
+      oklch(0.94 0.06 85) 50%,
+      oklch(0.95 0.04 160) 100%
+    );
+  }
+
+  .dark .bg-gradient-hero {
+    background: linear-gradient(
+      135deg,
+      oklch(0.13 0.05 235) 0%,
+      oklch(0.16 0.04 200) 50%,
+      oklch(0.14 0.03 260) 100%
+    );
+  }
+
+  .card-elevated {
+    box-shadow:
+      0 4px 6px -1px oklch(0 0 0 / 0.07),
+      0 2px 4px -2px oklch(0 0 0 / 0.05),
+      0 0 0 1px oklch(var(--border));
+  }
+
+  .card-hover {
+    @apply transition-all duration-300 hover:shadow-lg hover:-translate-y-1;
+  }
+}
